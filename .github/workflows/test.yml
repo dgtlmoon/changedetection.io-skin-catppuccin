@@ -31,7 +31,7 @@ jobs:
     env:
       CDIO_IMAGE: dgtlmoon/changedetection.io:${{ matrix.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: The skin files are what tools/build_skins.py writes
         run: |
