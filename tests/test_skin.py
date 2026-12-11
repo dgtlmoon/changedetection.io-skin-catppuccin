@@ -7,7 +7,6 @@ package's entry point, so this is a check of the packaging too).
     pytest tests/                 # where pytest is available
     python tests/test_skin.py     # anywhere else, such as inside the changedetection.io container
 """
-import importlib.util
 import os
 import re
 
@@ -23,13 +22,6 @@ SKINS = {
 def _skins():
     from changedetectionio import skins
     return skins
-
-
-def _builder():
-    spec = importlib.util.spec_from_file_location('build_skins', os.path.join(_ROOT, 'tools', 'build_skins.py'))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
 
 
 def _contrast(foreground, background):
@@ -77,25 +69,27 @@ def test_skins_pass_the_apps_checks():
         assert 'url(' not in css and '@font-face' not in css
 
 
-def test_skin_files_are_what_the_builder_writes():
-    """The files that ship are tools/build_skins.py's: one edited by hand would be overwritten by the next build."""
-    builder = _builder()
-    assert {s[0] for s in builder.SKINS} == set(SKINS)
-    for skin_id in SKINS:
-        with open(os.path.join(builder.SKINS_DIR, f'{skin_id}.yml'), encoding='utf-8') as f:
-            assert f.read() == builder.render(skin_id), f"{skin_id}.yml is not what `python tools/build_skins.py` writes"
+# A few colours of each flavour, as https://github.com/catppuccin/palette has them. The skin files are written
+# by whiskers from changedetection-io.tera (`whiskers changedetection-io.tera --check` in CI says they still are),
+# this is only that each skin got the flavour it is named after.
+FLAVOURS = {
+    'latte': {'base': '#eff1f5', 'mantle': '#e6e9ef', 'crust': '#dce0e8', 'text': '#4c4f69', 'mauve': '#8839ef', 'blue': '#1e66f5'},
+    'frappe': {'base': '#303446', 'mantle': '#292c3c', 'crust': '#232634', 'text': '#c6d0f5', 'mauve': '#ca9ee6', 'blue': '#8caaee'},
+    'macchiato': {'base': '#24273a', 'mantle': '#1e2030', 'crust': '#181926', 'text': '#cad3f5', 'mauve': '#c6a0f6', 'blue': '#8aadf4'},
+    'mocha': {'base': '#1e1e2e', 'mantle': '#181825', 'crust': '#11111b', 'text': '#cdd6f4', 'mauve': '#cba6f7', 'blue': '#89b4fa'},
+}
 
 
 def test_colours_are_the_flavours_own():
     """Light mode is Latte in every skin, dark mode the flavour the skin is named after."""
-    builder = _builder()
-    for skin_id, _name, flavour, *_ in builder.SKINS:
+    for skin_id in SKINS:
         skin = _skins().load_skin(skin_id)
-        for mode, palette in (('light', builder.PALETTE['latte']), ('dark', builder.PALETTE[flavour])):
-            for part in ('base', 'mantle', 'crust', 'text', 'mauve', 'blue'):
-                assert palette[part] in skin[mode].values(), f"{skin_id} {mode}: {part} {palette[part]} is not used"
+        for mode, palette in (('light', FLAVOURS['latte']), ('dark', FLAVOURS[skin_id.split('-', 1)[1]])):
+            for part, colour in palette.items():
+                assert colour in skin[mode].values(), f"{skin_id} {mode}: {part} {colour} is not used"
             assert skin[mode]['color-background'] == palette['base']
             assert skin[mode]['color-text'] == palette['text']
+            assert skin[mode]['color-background-button-primary'] == palette['mauve']
 
 
 def test_pictures_are_packed_and_may_be_served():

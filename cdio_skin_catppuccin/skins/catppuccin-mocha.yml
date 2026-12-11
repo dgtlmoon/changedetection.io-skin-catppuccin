@@ -1,36 +1,10 @@
 # Catppuccin Mocha: the Catppuccin palette as a skin for changedetection.io. Mocha in dark mode, Latte in light.
 #
-# Written by tools/build_skins.py, change it there: the three Catppuccin skins share what each colour is for.
+# Written by whiskers from changedetection-io.tera, change it there: the three Catppuccin skins share what
+# each colour is for.
 #
 # Each key is a CSS variable of changedetection.io without its leading "--"
-# (static/styles/scss/parts/_variables.scss). Every colour below is one of the palette, or a tint of two:
-#              latte     mocha
-#   rosewater  #dc8a78   #f5e0dc
-#   flamingo   #dd7878   #f2cdcd
-#   pink       #ea76cb   #f5c2e7
-#   mauve      #8839ef   #cba6f7
-#   red        #d20f39   #f38ba8
-#   maroon     #e64553   #eba0ac
-#   peach      #fe640b   #fab387
-#   yellow     #df8e1d   #f9e2af
-#   green      #40a02b   #a6e3a1
-#   teal       #179299   #94e2d5
-#   sky        #04a5e5   #89dceb
-#   sapphire   #209fb5   #74c7ec
-#   blue       #1e66f5   #89b4fa
-#   lavender   #7287fd   #b4befe
-#   text       #4c4f69   #cdd6f4
-#   subtext1   #5c5f77   #bac2de
-#   subtext0   #6c6f85   #a6adc8
-#   overlay2   #7c7f93   #9399b2
-#   overlay1   #8c8fa1   #7f849c
-#   overlay0   #9ca0b0   #6c7086
-#   surface2   #acb0be   #585b70
-#   surface1   #bcc0cc   #45475a
-#   surface0   #ccd0da   #313244
-#   base       #eff1f5   #1e1e2e
-#   mantle     #e6e9ef   #181825
-#   crust      #dce0e8   #11111b
+# (static/styles/scss/parts/_variables.scss). Every colour below is one of the palette, or a tint of two.
 id: catppuccin-mocha
 name: "Catppuccin Mocha"
 description: "Soothing pastels from the Catppuccin palette. Mocha in dark mode, the darkest background and the strongest contrast of the three. Latte in light mode."
@@ -89,7 +63,7 @@ light:
   color-dark-red: "#d20f39"
   color-light-red: "#d20f39"
   color-error: "#d20f39"
-  color-error-input: "#ebcfd9"
+  color-error-input: "#eacfd8"
   color-warning: "#d20f39"
   color-link-new-version: "#e64553"
   color-text-notification-setup-error: "#d20f39"
@@ -108,8 +82,8 @@ light:
   color-watch-table-quiet-text: "#6c6f85"
   color-watch-table-url: "#6c6f85"
   color-watch-table-error: "#d20f39"
-  watchlist-row-selected: "#dcd0f4"
-  watchlist-row-hover: "#dee0e8"
+  watchlist-row-selected: "#ddd0f4"
+  watchlist-row-hover: "#dde0e7"
   color-last-checked: "#6c6f85"
   color-text-watch-tag-list: "#6c6f85"
 
@@ -175,19 +149,20 @@ light:
   # Forms
   color-border-input: "#acb0be"
   color-shadow-input: rgba(172, 176, 190, 0.35)
+  # Set into the panel in light mode; in dark mode a step lighter than it, or an empty field is not seen
   color-background-input: "#e6e9ef"
   color-text-input-description: "#5c5f77"
   color-text-input-placeholder: "#7c7f93"
   color-text-legend: "#4c4f69"
   color-background-new-watch-form: "#e6e9ef"
   color-background-new-watch-input: "#eff1f5"
-  color-background-new-watch-input-transparent: rgba(239, 241, 245, 0.6)
+  color-background-new-watch-input-transparent: rgba(239, 241, 245, 0.60)
   color-background-checkbox-operations: rgba(230, 233, 239, 0.94)
 
   # Text highlighted in a snapshot: what triggers, what is ignored, what blocks
   highlight-trigger-text-bg-color: "#91b2f5"
   highlight-ignored-text-bg-color: "#bcc0cc"
-  highlight-blocked-text-bg-color: "#e28ba0"
+  highlight-blocked-text-bg-color: "#e28ba1"
 
   # Menus, the sidebar and the footer
   color-text-menu-heading: "#4c4f69"
@@ -203,7 +178,7 @@ light:
   color-sidebar-text: "#4c4f69"
   color-sidebar-shadow: 10px 0 30px rgba(76, 79, 105, 0.14)
   color-sidebar-item-hover-bg: "#ccd0da"
-  color-sidebar-item-active-bg: "#d3c6ef"
+  color-sidebar-item-active-bg: "#d3c5ef"
   color-background-drawer: "#e6e9ef"
   color-background-drawer-badge: "#ccd0da"
 
@@ -250,14 +225,14 @@ dark:
   color-dark-red: "#f38ba8"
   color-light-red: "#f38ba8"
   color-error: "#f38ba8"
-  color-error-input: "#3e2e40"
+  color-error-input: "#3e2f40"
   color-warning: "#f38ba8"
   color-link-new-version: "#eba0ac"
   color-text-notification-setup-error: "#f38ba8"
 
   # Tables and the watch list
   color-table-background: "#1e1e2e"
-  color-table-stripe: "#1a1a29"
+  color-table-stripe: "#1a1a28"
   color-background-table-thead: "#181825"
   color-text-table-thead: "#bac2de"
   color-border-table-cell: "#313244"
@@ -269,7 +244,7 @@ dark:
   color-watch-table-quiet-text: "#a6adc8"
   color-watch-table-url: "#a6adc8"
   color-watch-table-error: "#f38ba8"
-  watchlist-row-selected: "#3d3652"
+  watchlist-row-selected: "#3e3753"
   watchlist-row-hover: "#282839"
   color-last-checked: "#a6adc8"
   color-text-watch-tag-list: "#a6adc8"
@@ -320,7 +295,7 @@ dark:
   color-toast-info: "#89b4fa"
   color-text-messages: "#cdd6f4"
   color-background-messages-message: "#394545"
-  color-background-messages-error: "#493446"
+  color-background-messages-error: "#493447"
   color-background-messages-notice: "#4a4548"
   color-border-notification: "#45475a"
 
@@ -336,17 +311,18 @@ dark:
   # Forms
   color-border-input: "#585b70"
   color-shadow-input: rgba(88, 91, 112, 0.35)
+  # Set into the panel in light mode; in dark mode a step lighter than it, or an empty field is not seen
   color-background-input: "#313244"
   color-text-input-description: "#bac2de"
   color-text-input-placeholder: "#9399b2"
   color-text-legend: "#cdd6f4"
   color-background-new-watch-form: "#181825"
   color-background-new-watch-input: "#1e1e2e"
-  color-background-new-watch-input-transparent: rgba(30, 30, 46, 0.6)
+  color-background-new-watch-input-transparent: rgba(30, 30, 46, 0.60)
   color-background-checkbox-operations: rgba(24, 24, 37, 0.94)
 
   # Text highlighted in a snapshot: what triggers, what is ignored, what blocks
-  highlight-trigger-text-bg-color: "#4e628a"
+  highlight-trigger-text-bg-color: "#4e618a"
   highlight-ignored-text-bg-color: "#45475a"
   highlight-blocked-text-bg-color: "#7e4f65"
 

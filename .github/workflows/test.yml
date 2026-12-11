@@ -33,10 +33,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: The skin files are what tools/build_skins.py writes
-        run: |
-          python3 tools/build_skins.py
-          git diff --exit-code -- cdio_skin_catppuccin/skins/
+      - uses: catppuccin/setup-whiskers@v2
+
+      - name: The skin files are what whiskers writes from the template
+        run: whiskers changedetection-io.tera --check
 
       - name: Start changedetection.io with the skins installed
         run: |

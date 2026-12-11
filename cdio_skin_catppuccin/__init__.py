@@ -15,7 +15,7 @@ import re
 
 from changedetectionio.plugin_api import hookimpl
 
-__version__ = '0.1.2'
+__version__ = '0.1.3'
 
 # The first changedetection.io that has every variable these skins set
 MINIMUM_APP_VERSION = '0.71.2'

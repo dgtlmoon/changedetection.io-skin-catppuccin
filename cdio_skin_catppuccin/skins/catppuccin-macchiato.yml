@@ -1,36 +1,10 @@
 # Catppuccin Macchiato: the Catppuccin palette as a skin for changedetection.io. Macchiato in dark mode, Latte in light.
 #
-# Written by tools/build_skins.py, change it there: the three Catppuccin skins share what each colour is for.
+# Written by whiskers from changedetection-io.tera, change it there: the three Catppuccin skins share what
+# each colour is for.
 #
 # Each key is a CSS variable of changedetection.io without its leading "--"
-# (static/styles/scss/parts/_variables.scss). Every colour below is one of the palette, or a tint of two:
-#              latte     macchiato
-#   rosewater  #dc8a78   #f4dbd6
-#   flamingo   #dd7878   #f0c6c6
-#   pink       #ea76cb   #f5bde6
-#   mauve      #8839ef   #c6a0f6
-#   red        #d20f39   #ed8796
-#   maroon     #e64553   #ee99a0
-#   peach      #fe640b   #f5a97f
-#   yellow     #df8e1d   #eed49f
-#   green      #40a02b   #a6da95
-#   teal       #179299   #8bd5ca
-#   sky        #04a5e5   #91d7e3
-#   sapphire   #209fb5   #7dc4e4
-#   blue       #1e66f5   #8aadf4
-#   lavender   #7287fd   #b7bdf8
-#   text       #4c4f69   #cad3f5
-#   subtext1   #5c5f77   #b8c0e0
-#   subtext0   #6c6f85   #a5adcb
-#   overlay2   #7c7f93   #939ab7
-#   overlay1   #8c8fa1   #8087a2
-#   overlay0   #9ca0b0   #6e738d
-#   surface2   #acb0be   #5b6078
-#   surface1   #bcc0cc   #494d64
-#   surface0   #ccd0da   #363a4f
-#   base       #eff1f5   #24273a
-#   mantle     #e6e9ef   #1e2030
-#   crust      #dce0e8   #181926
+# (static/styles/scss/parts/_variables.scss). Every colour below is one of the palette, or a tint of two.
 id: catppuccin-macchiato
 name: "Catppuccin Macchiato"
 description: "Soothing pastels from the Catppuccin palette. Macchiato in dark mode, a step lighter than Mocha, with a medium contrast. Latte in light mode."
@@ -89,7 +63,7 @@ light:
   color-dark-red: "#d20f39"
   color-light-red: "#d20f39"
   color-error: "#d20f39"
-  color-error-input: "#ebcfd9"
+  color-error-input: "#eacfd8"
   color-warning: "#d20f39"
   color-link-new-version: "#e64553"
   color-text-notification-setup-error: "#d20f39"
@@ -108,8 +82,8 @@ light:
   color-watch-table-quiet-text: "#6c6f85"
   color-watch-table-url: "#6c6f85"
   color-watch-table-error: "#d20f39"
-  watchlist-row-selected: "#dcd0f4"
-  watchlist-row-hover: "#dee0e8"
+  watchlist-row-selected: "#ddd0f4"
+  watchlist-row-hover: "#dde0e7"
   color-last-checked: "#6c6f85"
   color-text-watch-tag-list: "#6c6f85"
 
@@ -175,19 +149,20 @@ light:
   # Forms
   color-border-input: "#acb0be"
   color-shadow-input: rgba(172, 176, 190, 0.35)
+  # Set into the panel in light mode; in dark mode a step lighter than it, or an empty field is not seen
   color-background-input: "#e6e9ef"
   color-text-input-description: "#5c5f77"
   color-text-input-placeholder: "#7c7f93"
   color-text-legend: "#4c4f69"
   color-background-new-watch-form: "#e6e9ef"
   color-background-new-watch-input: "#eff1f5"
-  color-background-new-watch-input-transparent: rgba(239, 241, 245, 0.6)
+  color-background-new-watch-input-transparent: rgba(239, 241, 245, 0.60)
   color-background-checkbox-operations: rgba(230, 233, 239, 0.94)
 
   # Text highlighted in a snapshot: what triggers, what is ignored, what blocks
   highlight-trigger-text-bg-color: "#91b2f5"
   highlight-ignored-text-bg-color: "#bcc0cc"
-  highlight-blocked-text-bg-color: "#e28ba0"
+  highlight-blocked-text-bg-color: "#e28ba1"
 
   # Menus, the sidebar and the footer
   color-text-menu-heading: "#4c4f69"
@@ -203,7 +178,7 @@ light:
   color-sidebar-text: "#4c4f69"
   color-sidebar-shadow: 10px 0 30px rgba(76, 79, 105, 0.14)
   color-sidebar-item-hover-bg: "#ccd0da"
-  color-sidebar-item-active-bg: "#d3c6ef"
+  color-sidebar-item-active-bg: "#d3c5ef"
   color-background-drawer: "#e6e9ef"
   color-background-drawer-badge: "#ccd0da"
 
@@ -250,7 +225,7 @@ dark:
   color-dark-red: "#ed8796"
   color-light-red: "#ed8796"
   color-error: "#ed8796"
-  color-error-input: "#423548"
+  color-error-input: "#423547"
   color-warning: "#ed8796"
   color-link-new-version: "#ee99a0"
   color-text-notification-setup-error: "#ed8796"
@@ -269,8 +244,8 @@ dark:
   color-watch-table-quiet-text: "#a5adcb"
   color-watch-table-url: "#a5adcb"
   color-watch-table-error: "#ed8796"
-  watchlist-row-selected: "#413d5c"
-  watchlist-row-hover: "#2d3044"
+  watchlist-row-selected: "#423d5c"
+  watchlist-row-hover: "#2d3045"
   color-last-checked: "#a5adcb"
   color-text-watch-tag-list: "#a5adcb"
 
@@ -321,7 +296,7 @@ dark:
   color-text-messages: "#cad3f5"
   color-background-messages-message: "#3e4b4c"
   color-background-messages-error: "#4c3a4c"
-  color-background-messages-notice: "#4c4a4e"
+  color-background-messages-notice: "#4d494e"
   color-border-notification: "#494d64"
 
   # Price and stock history
@@ -336,19 +311,20 @@ dark:
   # Forms
   color-border-input: "#5b6078"
   color-shadow-input: rgba(91, 96, 120, 0.35)
+  # Set into the panel in light mode; in dark mode a step lighter than it, or an empty field is not seen
   color-background-input: "#363a4f"
   color-text-input-description: "#b8c0e0"
   color-text-input-placeholder: "#939ab7"
   color-text-legend: "#cad3f5"
   color-background-new-watch-form: "#1e2030"
   color-background-new-watch-input: "#24273a"
-  color-background-new-watch-input-transparent: rgba(36, 39, 58, 0.6)
+  color-background-new-watch-input-transparent: rgba(36, 39, 58, 0.60)
   color-background-checkbox-operations: rgba(30, 32, 48, 0.94)
 
   # Text highlighted in a snapshot: what triggers, what is ignored, what blocks
   highlight-trigger-text-bg-color: "#52638e"
   highlight-ignored-text-bg-color: "#494d64"
-  highlight-blocked-text-bg-color: "#7e5263"
+  highlight-blocked-text-bg-color: "#7f5264"
 
   # Menus, the sidebar and the footer
   color-text-menu-heading: "#cad3f5"
@@ -364,6 +340,6 @@ dark:
   color-sidebar-text: "#cad3f5"
   color-sidebar-shadow: 10px 0 30px rgba(0, 0, 0, 0.45)
   color-sidebar-item-hover-bg: "#363a4f"
-  color-sidebar-item-active-bg: "#403a58"
+  color-sidebar-item-active-bg: "#403a57"
   color-background-drawer: "#1e2030"
   color-background-drawer-badge: "#363a4f"

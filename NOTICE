@@ -24,10 +24,6 @@ with its own copyright:
   IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
   THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-The Catppuccin logo (assets/catppuccin-logo.webp, made smaller) and the cats of assets/catppuccin-cats.svg are from
-https://github.com/catppuccin/catppuccin, under the same MIT licence and copyright. They are shown in the
-README only, they are not in the Python package.
-
 This is a port made by the changedetection.io project, it is not an official Catppuccin project.
 
 The name "changedetection.io" and its logo are not covered by the licence.

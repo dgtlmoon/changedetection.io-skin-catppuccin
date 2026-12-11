@@ -1,0 +1,219 @@
+---
+whiskers:
+  version: "^2.10.0"
+  matrix:
+    - dark: ["mocha", "macchiato", "frappe"]
+  filename: "cdio_skin_catppuccin/skins/catppuccin-{{ dark }}.yml"
+# A changedetection.io skin has a light and a dark mode in one file, switched by the app's own sun/moon
+# button. So there is one skin for each dark flavour, and Latte is the light mode of all three.
+# What sets each dark flavour apart, said in the skin's description and under its picture:
+contrast:
+  mocha: "the darkest background and the strongest contrast of the three"
+  macchiato: "a step lighter than Mocha, with a medium contrast"
+  frappe: "the lightest background and the softest contrast of the three"
+short:
+  mocha: "The darkest Catppuccin, with the crispest contrast"
+  macchiato: "Catppuccin in the middle, a medium contrast"
+  frappe: "The softest Catppuccin, muted and low in contrast"
+---
+{#-
+  What each colour of the palette is for, said once for every flavour. `c` is the colours of a flavour,
+  `light` whether it is the light mode. The names on the left are the CSS variables of changedetection.io
+  (static/styles/scss/parts/_variables.scss) without their leading "--".
+
+  The surfaces, from the back: crust is the page, base the panels and tables on it, mantle what is set into a
+  panel (code, the table's heading) and the sidebar. Mauve is the accent (the main button, what changed,
+  what is selected), blue the links. Text is never lighter than subtext0.
+-#}
+{%- macro tokens(c, light) -%}
+{{ "  " }}# The greys, darkest first: whatever still reaches for one of them stays in the flavour
+  color-grey-50: {% if light %}"#{{ c.text.hex }}"{% else %}"#{{ c.crust.hex }}"{% endif %}
+  color-grey-100: {% if light %}"#{{ c.text.hex }}"{% else %}"#{{ c.mantle.hex }}"{% endif %}
+  color-grey-200: {% if light %}"#{{ c.subtext1.hex }}"{% else %}"#{{ c.base.hex }}"{% endif %}
+  color-grey-300: {% if light %}"#{{ c.subtext0.hex }}"{% else %}"#{{ c.surface0.hex }}"{% endif %}
+  color-grey-325: {% if light %}"#{{ c.overlay2.hex }}"{% else %}"#{{ c.surface0.hex }}"{% endif %}
+  color-grey-350: {% if light %}"#{{ c.overlay2.hex }}"{% else %}"#{{ c.surface1.hex }}"{% endif %}
+  color-grey-400: {% if light %}"#{{ c.overlay1.hex }}"{% else %}"#{{ c.surface2.hex }}"{% endif %}
+  color-grey-500: {% if light %}"#{{ c.overlay0.hex }}"{% else %}"#{{ c.overlay0.hex }}"{% endif %}
+  color-grey-600: {% if light %}"#{{ c.surface2.hex }}"{% else %}"#{{ c.overlay1.hex }}"{% endif %}
+  color-grey-700: {% if light %}"#{{ c.surface1.hex }}"{% else %}"#{{ c.overlay2.hex }}"{% endif %}
+  color-grey-750: {% if light %}"#{{ c.surface0.hex }}"{% else %}"#{{ c.subtext0.hex }}"{% endif %}
+  color-grey-800: {% if light %}"#{{ c.crust.hex }}"{% else %}"#{{ c.subtext1.hex }}"{% endif %}
+  color-grey-850: {% if light %}"#{{ c.mantle.hex }}"{% else %}"#{{ c.text.hex }}"{% endif %}
+  color-grey-900: {% if light %}"#{{ c.base.hex }}"{% else %}"#{{ c.text.hex }}"{% endif %}
+
+  # The page: crust, flat, no gradient. Boxes on it are panels with a plain line
+  color-background-page: "#{{ c.crust.hex }}"
+  color-background-gradient-first: "#{{ c.crust.hex }}"
+  color-background-gradient-second: "#{{ c.crust.hex }}"
+  color-background-gradient-third: "#{{ c.crust.hex }}"
+  color-text-on-page: "#{{ c.text.hex }}"
+  color-border-on-page: "#{{ c.surface0.hex }}"
+  color-background-on-page: "#{{ c.base.hex }}"
+
+  # Panels and text
+  color-background: "#{{ c.base.hex }}"
+  color-border-panel: "#{{ c.surface0.hex }}"
+  color-text: "#{{ c.text.hex }}"
+  color-link: "#{{ c.blue.hex }}"
+  color-menu-accent: "#{{ c.mauve.hex }}"
+  color-accent-input: "#{{ c.mauve.hex }}"
+  color-api-key: "#{{ c.mauve.hex }}"
+  color-background-code: "#{{ c.mantle.hex }}"
+  color-ai-incoming: "#{{ c.teal.hex }}"
+  color-ai-incoming-soft: {{ c.teal | mod(opacity=0.12) | css_rgba }}
+
+  # Errors and warnings
+  color-dark-red: "#{{ c.red.hex }}"
+  color-light-red: "#{{ c.red.hex }}"
+  color-error: "#{{ c.red.hex }}"
+  color-error-input: "#{{ c.red | mix(color=c.base, amount=0.15) | get(key="hex") }}"
+  color-warning: "#{{ c.red.hex }}"
+  color-link-new-version: "#{{ c.maroon.hex }}"
+  color-text-notification-setup-error: "#{{ c.red.hex }}"
+
+  # Tables and the watch list
+  color-table-background: "#{{ c.base.hex }}"
+  color-table-stripe: "#{{ c.mantle | mix(color=c.base, amount=0.6) | get(key="hex") }}"
+  color-background-table-thead: "#{{ c.mantle.hex }}"
+  color-text-table-thead: "#{{ c.subtext1.hex }}"
+  color-border-table-cell: "#{{ c.surface0.hex }}"
+  color-border-watch-table-cell: "#{{ c.surface0.hex }}"
+  color-table-line: "#{{ c.surface0.hex }}"
+  color-watch-table-row-text: "#{{ c.text.hex }}"
+  color-watch-table-icon: "#{{ c.overlay2.hex }}"
+  color-watch-table-pinned: "#{{ c.yellow.hex }}"
+  color-watch-table-quiet-text: "#{{ c.subtext0.hex }}"
+  color-watch-table-url: "#{{ c.subtext0.hex }}"
+  color-watch-table-error: "#{{ c.red.hex }}"
+  watchlist-row-selected: "#{{ c.mauve | mix(color=c.base, amount=0.18) | get(key="hex") }}"
+  watchlist-row-hover: "#{{ c.surface0 | mix(color=c.base, amount=0.5) | get(key="hex") }}"
+  color-last-checked: "#{{ c.subtext0.hex }}"
+  color-text-watch-tag-list: "#{{ c.subtext0.hex }}"
+
+  # The Status column, one colour per state. Mauve for what changed, as the unread dot
+  color-watch-state-same: "#{{ c.subtext1.hex }}"
+  color-watch-state-changed: "#{{ c.mauve.hex }}"
+  color-watch-state-error: "#{{ c.red.hex }}"
+  color-watch-state-paused: "#{{ c.subtext0.hex }}"
+  color-watch-state-queued: "#{{ c.blue.hex }}"
+  color-watch-state-checking: "#{{ c.green.hex }}"
+  color-status-live: "#{{ c.green.hex }}"
+
+  # Tabs, on the page; sub-tabs, inside a panel
+  color-text-tab: "#{{ c.subtext1.hex }}"
+  color-background-tab: "#{{ c.surface0.hex }}"
+  color-background-tab-hover: "#{{ c.surface1.hex }}"
+  color-text-tab-active: "#{{ c.text.hex }}"
+  color-text-subtab: "#{{ c.subtext1.hex }}"
+  color-background-subtabs: "#{{ c.mantle.hex }}"
+  color-background-subtab-hover: "#{{ c.surface0.hex }}"
+
+  # Buttons: a colour of the flavour with the base colour for its words
+  color-text-button: "#{{ c.base.hex }}"
+  color-text-button-error: "#{{ c.base.hex }}"
+  color-text-button-warning: "#{{ c.base.hex }}"
+  color-background-button-primary: "#{{ c.mauve.hex }}"
+  color-background-button-secondary: "#{{ c.blue.hex }}"
+  color-background-button-bulk: "#{{ c.subtext0.hex }}"
+  color-background-button-cancel: "#{{ c.surface1.hex }}"
+  color-text-button-cancel: "#{{ c.text.hex }}"
+  color-background-button-green: "#{{ c.green.hex }}"
+  color-background-button-success: "#{{ c.green.hex }}"
+  color-background-button-red: "#{{ c.red.hex }}"
+  color-background-button-error: "#{{ c.red.hex }}"
+  color-background-button-warning: "#{{ c.red.hex }}"
+  color-background-button-tag: "#{{ c.overlay2.hex }}"
+  color-background-button-tag-active: "#{{ c.mauve.hex }}"
+  color-background-snapshot-age: "#{{ c.surface0.hex }}"
+  color-error-background-snapshot-age: "#{{ c.red.hex }}"
+  color-error-text-snapshot-age: "#{{ c.base.hex }}"
+
+  # Messages
+  color-background-toast: "#{{ c.mantle.hex }}"
+  color-toast-success: "#{{ c.green.hex }}"
+  color-toast-error: "#{{ c.red.hex }}"
+  color-toast-warning: "#{{ c.yellow.hex }}"
+  color-toast-info: "#{{ c.blue.hex }}"
+  color-text-messages: "#{{ c.text.hex }}"
+  color-background-messages-message: "#{{ c.green | mix(color=c.base, amount=0.2) | get(key="hex") }}"
+  color-background-messages-error: "#{{ c.red | mix(color=c.base, amount=0.2) | get(key="hex") }}"
+  color-background-messages-notice: "#{{ c.yellow | mix(color=c.base, amount=0.2) | get(key="hex") }}"
+  color-border-notification: "#{{ c.surface1.hex }}"
+
+  # Price and stock history
+  color-stock-in: "#{{ c.green.hex }}"
+  color-stock-out: "#{{ c.red.hex }}"
+  color-price-graph-band: {{ c.overlay1 | mod(opacity=0.15) | css_rgba }}
+  color-background-restock-inline-first: "#{{ c.mantle.hex }}"
+  color-background-restock-inline-second: "#{{ c.mantle.hex }}"
+  color-border-restock-inline: "#{{ c.surface1.hex }}"
+  color-text-restock-inline: "#{{ c.text.hex }}"
+
+  # Forms
+  color-border-input: "#{{ c.surface2.hex }}"
+  color-shadow-input: {{ c.surface2 | mod(opacity=0.35) | css_rgba }}
+  # Set into the panel in light mode; in dark mode a step lighter than it, or an empty field is not seen
+  color-background-input: {% if light %}"#{{ c.mantle.hex }}"{% else %}"#{{ c.surface0.hex }}"{% endif %}
+  color-text-input-description: "#{{ c.subtext1.hex }}"
+  color-text-input-placeholder: "#{{ c.overlay2.hex }}"
+  color-text-legend: "#{{ c.text.hex }}"
+  color-background-new-watch-form: "#{{ c.mantle.hex }}"
+  color-background-new-watch-input: "#{{ c.base.hex }}"
+  color-background-new-watch-input-transparent: {{ c.base | mod(opacity=0.6) | css_rgba }}
+  color-background-checkbox-operations: {{ c.mantle | mod(opacity=0.94) | css_rgba }}
+
+  # Text highlighted in a snapshot: what triggers, what is ignored, what blocks
+  highlight-trigger-text-bg-color: "#{{ c.blue | mix(color=c.base, amount=0.45) | get(key="hex") }}"
+  highlight-ignored-text-bg-color: "#{{ c.surface1.hex }}"
+  highlight-blocked-text-bg-color: "#{{ c.red | mix(color=c.base, amount=0.45) | get(key="hex") }}"
+
+  # Menus, the sidebar and the footer
+  color-text-menu-heading: "#{{ c.text.hex }}"
+  color-text-menu-link: "#{{ c.subtext1.hex }}"
+  color-background-menu-link-hover: "#{{ c.surface0.hex }}"
+  color-text-menu-link-hover: "#{{ c.text.hex }}"
+  color-shadow-jump: "#{{ c.surface1.hex }}"
+  color-icon-github: "#{{ c.text.hex }}"
+  color-text-footer: "#{{ c.subtext1.hex }}"
+  color-sidebar-bg: "#{{ c.mantle.hex }}"
+  color-background-rail: "#{{ c.mantle.hex }}"
+  color-border-rail: "#{{ c.surface0.hex }}"
+  color-sidebar-text: "#{{ c.text.hex }}"
+  color-sidebar-shadow: {% if light %}10px 0 30px rgba(76, 79, 105, 0.14){% else %}10px 0 30px rgba(0, 0, 0, 0.45){% endif %}
+  color-sidebar-item-hover-bg: "#{{ c.surface0.hex }}"
+  color-sidebar-item-active-bg: "#{{ c.mauve | mix(color=c.mantle, amount=0.2) | get(key="hex") }}"
+  color-background-drawer: "#{{ c.mantle.hex }}"
+  color-background-drawer-badge: "#{{ c.surface0.hex }}"
+{%- endmacro tokens -%}
+{%- set d = flavors[dark] -%}
+{%- set l = flavors.latte -%}
+# Catppuccin {{ d.name }}: the Catppuccin palette as a skin for changedetection.io. {{ d.name }} in dark mode, {{ l.name }} in light.
+#
+# Written by whiskers from changedetection-io.tera, change it there: the three Catppuccin skins share what
+# each colour is for.
+#
+# Each key is a CSS variable of changedetection.io without its leading "--"
+# (static/styles/scss/parts/_variables.scss). Every colour below is one of the palette, or a tint of two.
+id: catppuccin-{{ dark }}
+name: "Catppuccin {{ d.name }}"
+description: "Soothing pastels from the Catppuccin palette. {{ d.name }} in dark mode, {{ contrast[dark] }}. {{ l.name }} in light mode."
+# A few words, shown under the skin's picture where a skin is chosen, and the picture (catppuccin-{{ dark }}/screenshot.png)
+short_description: "{{ short[dark] }}"
+screenshot: screenshot.png
+author: "Leigh Morresi and the changedetection.io contributors, colours by Catppuccin"
+homepage: https://changedetection.io
+skin_format: 1
+
+# Both light and dark mode
+tokens:
+  # Boxes on the page have a plain line around them
+  border-style-on-page: solid
+
+# Light mode only: {{ l.name }}
+light:
+{{ self::tokens(c=l.colors, light=true) }}
+
+# Dark mode only: {{ d.name }}
+dark:
+{{ self::tokens(c=d.colors, light=false) }}
