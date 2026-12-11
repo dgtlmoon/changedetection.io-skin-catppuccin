@@ -64,25 +64,6 @@ switches between the two.
   **Catppuccin Mocha**), then **Save**. "Default" in the same list takes you back to the look
   changedetection.io comes with.
 
-- Q: **_"Why three skins for four flavors?"_**\
-  A: A changedetection.io skin holds a light and a dark mode. So there is one skin for each dark flavor,
-  and Latte is the light mode of all three. The dark flavors share their pastels, what you choose is the
-  contrast: Mocha is the darkest and crispest, Frappé the lightest and softest.
-
-- Q: **_"Can I have a look before I change the setting?"_**\
-  A: Add `?skin=catppuccin-mocha` (or `catppuccin-macchiato`, `catppuccin-frappe`) to the address of any
-  page. Only your own browser shows it, `?skin=default` puts it back.
-
-- Q: **_"Can I use it without installing a package?"_**\
-  A: A skin is one file. Copy the one you like from [`cdio_skin_catppuccin/skins/`](https://github.com/dgtlmoon/changedetection.io-skin-catppuccin/tree/main/cdio_skin_catppuccin/skins)
-  into the `skins/` folder of your datastore, and it is in Settings on the next page load.
-
-- Q: **_"How can I change a color, or the accent?"_**\
-  A: The three files are written by [whiskers](https://whiskers.catppuccin.com) from
-  [`changedetection-io.tera`](https://github.com/dgtlmoon/changedetection.io-skin-catppuccin/blob/main/changedetection-io.tera), where each color of the palette
-  gets its job once for all flavors (mauve is the accent). Change it there and run
-  `whiskers changedetection-io.tera`.
-
 ## 💝 Thanks to
 
 - [Leigh Morresi](https://github.com/dgtlmoon) and the [changedetection.io](https://github.com/dgtlmoon/changedetection.io) contributors
