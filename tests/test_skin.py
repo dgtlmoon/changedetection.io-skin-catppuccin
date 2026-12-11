@@ -89,7 +89,7 @@ def test_skin_files_are_what_the_builder_writes():
 def test_colours_are_the_flavours_own():
     """Light mode is Latte in every skin, dark mode the flavour the skin is named after."""
     builder = _builder()
-    for skin_id, _name, flavour, _short in builder.SKINS:
+    for skin_id, _name, flavour, *_ in builder.SKINS:
         skin = _skins().load_skin(skin_id)
         for mode, palette in (('light', builder.PALETTE['latte']), ('dark', builder.PALETTE[flavour])):
             for part in ('base', 'mantle', 'crust', 'text', 'mauve', 'blue'):

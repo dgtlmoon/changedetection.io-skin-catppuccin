@@ -33,9 +33,9 @@
 #   crust      #dce0e8   #181926
 id: catppuccin-macchiato
 name: "Catppuccin Macchiato"
-description: "Soothing pastels from the Catppuccin palette. Macchiato in dark mode, Latte in light mode."
+description: "Soothing pastels from the Catppuccin palette. Macchiato in dark mode, a step lighter than Mocha, with a medium contrast. Latte in light mode."
 # A few words, shown under the skin's picture where a skin is chosen, and the picture (catppuccin-macchiato/screenshot.png)
-short_description: "Catppuccin in the middle, gentle and not too dark"
+short_description: "Catppuccin in the middle, a medium contrast"
 screenshot: screenshot.png
 author: "Leigh Morresi and the changedetection.io contributors, colours by Catppuccin"
 homepage: https://changedetection.io

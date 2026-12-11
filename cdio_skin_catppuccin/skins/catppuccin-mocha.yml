@@ -33,9 +33,9 @@
 #   crust      #dce0e8   #11111b
 id: catppuccin-mocha
 name: "Catppuccin Mocha"
-description: "Soothing pastels from the Catppuccin palette. Mocha in dark mode, Latte in light mode."
+description: "Soothing pastels from the Catppuccin palette. Mocha in dark mode, the darkest background and the strongest contrast of the three. Latte in light mode."
 # A few words, shown under the skin's picture where a skin is chosen, and the picture (catppuccin-mocha/screenshot.png)
-short_description: "The darkest Catppuccin, soft pastels on deep blue"
+short_description: "The darkest Catppuccin, with the crispest contrast"
 screenshot: screenshot.png
 author: "Leigh Morresi and the changedetection.io contributors, colours by Catppuccin"
 homepage: https://changedetection.io

@@ -33,9 +33,9 @@
 #   crust      #dce0e8   #232634
 id: catppuccin-frappe
 name: "Catppuccin Frappé"
-description: "Soothing pastels from the Catppuccin palette. Frappé in dark mode, Latte in light mode."
+description: "Soothing pastels from the Catppuccin palette. Frappé in dark mode, the lightest background and the softest contrast of the three. Latte in light mode."
 # A few words, shown under the skin's picture where a skin is chosen, and the picture (catppuccin-frappe/screenshot.png)
-short_description: "The lightest dark Catppuccin, muted and calm"
+short_description: "The softest Catppuccin, muted and low in contrast"
 screenshot: screenshot.png
 author: "Leigh Morresi and the changedetection.io contributors, colours by Catppuccin"
 homepage: https://changedetection.io

@@ -37,11 +37,16 @@ PALETTE = {
 }
 
 LIGHT = 'latte'
-# id of the skin, its name, the flavour of its dark mode, the few words under its picture
+# id of the skin, its name, the flavour of its dark mode, the few words under its picture, and what sets its
+# dark mode apart: the three share their pastels, the background gets lighter and the contrast softer from
+# Mocha to Frappé
 SKINS = (
-    ('catppuccin-mocha', 'Catppuccin Mocha', 'mocha', 'The darkest Catppuccin, soft pastels on deep blue'),
-    ('catppuccin-macchiato', 'Catppuccin Macchiato', 'macchiato', 'Catppuccin in the middle, gentle and not too dark'),
-    ('catppuccin-frappe', 'Catppuccin Frappé', 'frappe', 'The lightest dark Catppuccin, muted and calm'),
+    ('catppuccin-mocha', 'Catppuccin Mocha', 'mocha', 'The darkest Catppuccin, with the crispest contrast',
+     'the darkest background and the strongest contrast of the three'),
+    ('catppuccin-macchiato', 'Catppuccin Macchiato', 'macchiato', 'Catppuccin in the middle, a medium contrast',
+     'a step lighter than Mocha, with a medium contrast'),
+    ('catppuccin-frappe', 'Catppuccin Frappé', 'frappe', 'The softest Catppuccin, muted and low in contrast',
+     'the lightest background and the softest contrast of the three'),
 )
 
 
@@ -263,7 +268,7 @@ def _section(flavour, mode):
 
 def render(skin_id):
     """The text of one skin file."""
-    skin_id, name, dark, short = next(s for s in SKINS if s[0] == skin_id)
+    skin_id, name, dark, short, contrast = next(s for s in SKINS if s[0] == skin_id)
     label = name.split(' ', 1)[1]
     return f'''# {name}: the Catppuccin palette as a skin for changedetection.io. {label} in dark mode, Latte in light.
 #
@@ -274,7 +279,7 @@ def render(skin_id):
 {_palette_table(dark)}
 id: {skin_id}
 name: "{name}"
-description: "Soothing pastels from the Catppuccin palette. {label} in dark mode, Latte in light mode."
+description: "Soothing pastels from the Catppuccin palette. {label} in dark mode, {contrast}. Latte in light mode."
 # A few words, shown under the skin's picture where a skin is chosen, and the picture ({skin_id}/screenshot.png)
 short_description: "{short}"
 screenshot: screenshot.png

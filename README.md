@@ -19,15 +19,16 @@
 
 ## 🍨 The flavours
 
-Three skins in one package, one for each dark flavour. Whichever you pick, light mode is ☀️ **Latte**, so
+Three skins in one package, one for each dark flavour. They share the same pastels: what you choose is how
+much contrast you like in the dark, from crisp Mocha to soft Frappé. Whichever you pick, light mode is ☀️ **Latte**, so
 the sun/moon switch of [changedetection.io](https://changedetection.io) takes you from a milky morning
 to a cosy evening and back.
 
 | Skin | Dark mode | Light mode |
 | --- | --- | --- |
-| **Catppuccin Mocha** | 🌿 Mocha, the darkest and the original | ☀️ Latte |
-| **Catppuccin Macchiato** | 🌺 Macchiato, gentle and in the middle | ☀️ Latte |
-| **Catppuccin Frappé** | 🪴 Frappé, the lightest of the dark ones | ☀️ Latte |
+| **Catppuccin Mocha** | 🌿 Mocha: the darkest background, the crispest contrast | ☀️ Latte |
+| **Catppuccin Macchiato** | 🌺 Macchiato: a step lighter, a medium contrast | ☀️ Latte |
+| **Catppuccin Frappé** | 🪴 Frappé: the lightest background, the softest contrast | ☀️ Latte |
 
 <details open>
 <summary>🌿 Mocha</summary>
