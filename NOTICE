@@ -24,7 +24,7 @@ with its own copyright:
   IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
   THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-The Catppuccin logo (docs/catppuccin-logo.png, made smaller) and the cats of docs/catppuccin-cats.svg are from
+The Catppuccin logo (assets/catppuccin-logo.webp, made smaller) and the cats of assets/catppuccin-cats.svg are from
 https://github.com/catppuccin/catppuccin, under the same MIT licence and copyright. They are shown in the
 README only, they are not in the Python package.
 

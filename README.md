@@ -1,5 +1,5 @@
 <h3 align="center">
-  <img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/master/docs/catppuccin-logo.png" width="100" alt="The Catppuccin logo: a sleepy cat in a coffee cup"/><br/>
+  <img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/main/assets/catppuccin-logo.webp" width="100" alt="The Catppuccin logo: a sleepy cat in a coffee cup"/><br/>
   Catppuccin for <a href="https://changedetection.io">changedetection.io</a>
 </h3>
 
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/master/docs/watch-list-mocha.png" alt="The watch list in Catppuccin Mocha"/>
+  <img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/main/assets/preview.webp" alt="The watch list in the four Catppuccin flavours: Latte, Frappé, Macchiato and Mocha"/>
 </p>
 
 ## 🍨 The flavours
@@ -32,24 +32,24 @@ to a cosy evening and back.
 
 <details open>
 <summary>🌿 Mocha</summary>
-<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/master/docs/watch-list-mocha.png" alt="The watch list in Mocha"/>
-<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/master/docs/settings-mocha.png" alt="Settings in Mocha"/>
+<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/main/assets/watch-list-mocha.webp" alt="The watch list in Mocha"/>
+<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/main/assets/settings-mocha.webp" alt="Settings in Mocha"/>
 </details>
 
 <details>
 <summary>🌺 Macchiato</summary>
-<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/master/docs/watch-list-macchiato.png" alt="The watch list in Macchiato"/>
+<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/main/assets/watch-list-macchiato.webp" alt="The watch list in Macchiato"/>
 </details>
 
 <details>
 <summary>🪴 Frappé</summary>
-<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/master/docs/watch-list-frappe.png" alt="The watch list in Frappé"/>
+<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/main/assets/watch-list-frappe.webp" alt="The watch list in Frappé"/>
 </details>
 
 <details>
 <summary>☀️ Latte (light mode of all three)</summary>
-<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/master/docs/watch-list-latte.png" alt="The watch list in Latte"/>
-<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/master/docs/settings-latte.png" alt="Settings in Latte"/>
+<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/main/assets/watch-list-latte.webp" alt="The watch list in Latte"/>
+<img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/main/assets/settings-latte.webp" alt="Settings in Latte"/>
 </details>
 
 ## 🐈 Install
@@ -74,7 +74,7 @@ the address of any page. It only changes what your own browser shows, `?skin=def
 ### Without installing anything
 
 A skin is one file. Copy the one you like from
-[`cdio_skin_catppuccin/skins/`](https://github.com/dgtlmoon/changedetection.io-skin-catppuccin/tree/master/cdio_skin_catppuccin/skins)
+[`cdio_skin_catppuccin/skins/`](https://github.com/dgtlmoon/changedetection.io-skin-catppuccin/tree/main/cdio_skin_catppuccin/skins)
 (for example `catppuccin-mocha.yml`) into the `skins/` folder of your datastore, and it is in Settings on
 the next page load.
 
@@ -119,8 +119,8 @@ More skins for changedetection.io: [changedetection.io/themes](https://changedet
 
 ## 📜 Licence
 
-MIT, as Catppuccin itself. The palette and the Catppuccin images in `docs/` are Catppuccin's, see `NOTICE`.
+MIT, as Catppuccin itself. The palette and the Catppuccin images in `assets/` are Catppuccin's, see `NOTICE`.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/master/docs/catppuccin-cats.svg?sanitize=true" alt="Cats sitting on a line"/>
+  <img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/main/assets/catppuccin-cats.svg?sanitize=true" alt="Cats sitting on a line"/>
 </p>
