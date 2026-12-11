@@ -119,7 +119,7 @@ More skins for changedetection.io: [changedetection.io/themes](https://changedet
 
 ## 📜 Licence
 
-The skins are Apache-2.0. The Catppuccin palette and the Catppuccin images in `docs/` are MIT, see `NOTICE`.
+MIT, as Catppuccin itself. The palette and the Catppuccin images in `docs/` are Catppuccin's, see `NOTICE`.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/master/docs/catppuccin-cats.svg?sanitize=true" alt="Cats sitting on a line"/>

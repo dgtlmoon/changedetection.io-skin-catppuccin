@@ -1,10 +1,11 @@
 changedetection.io-skin-catppuccin
 Copyright Leigh Morresi and the changedetection.io contributors
 
-The skins (their YAML files and Python package) are licensed under the Apache License, Version 2.0 (LICENSE).
+The skins (their YAML files and Python package) are licensed under the MIT licence (LICENSE), the licence
+of Catppuccin itself.
 
-The colours are the Catppuccin palette (https://github.com/catppuccin/palette), which is under the MIT
-licence:
+The colours are the Catppuccin palette (https://github.com/catppuccin/palette), also under the MIT licence,
+with its own copyright:
 
   Copyright (c) 2021 Catppuccin
 
@@ -29,4 +30,4 @@ README only, they are not in the Python package.
 
 This is a port made by the changedetection.io project, it is not an official Catppuccin project.
 
-The name "changedetection.io" and its logo are not covered by either licence.
+The name "changedetection.io" and its logo are not covered by the licence.
