@@ -34,6 +34,11 @@ jobs:
           test "$tag" = "$in_pyproject"
           test "$tag" = "$in_package"
 
+      # The package is made from the template, never from files that may be a build behind
+      - uses: catppuccin/setup-whiskers@v2
+      - name: Build the skin files from the template
+        run: whiskers changedetection-io.tera
+
       - name: Build the sdist and the wheel
         run: |
           python -m pip install build twine

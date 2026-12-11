@@ -19,6 +19,29 @@ permissions:
   contents: read
 
 jobs:
+  # The skin files are built here, nobody has to run whiskers by hand: a push to main that changes the
+  # template gets the files it gives committed back. Anywhere else (a pull request, another branch) nothing
+  # is committed, the tests below build their own copy.
+  build-skins:
+    name: Build the skin files from the template
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: catppuccin/setup-whiskers@v2
+      - run: whiskers changedetection-io.tera
+      - name: Commit what changed
+        run: |
+          git add cdio_skin_catppuccin/skins
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build the skin files from changedetection-io.tera"
+          git push
+
   test-skin:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -35,8 +58,10 @@ jobs:
 
       - uses: catppuccin/setup-whiskers@v2
 
-      - name: The skin files are what whiskers writes from the template
-        run: whiskers changedetection-io.tera --check
+      # Built again here and not taken from the checkout: what is tested is what the template gives, also
+      # on a pull request that only changes the template
+      - name: Build the skin files from the template
+        run: whiskers changedetection-io.tera
 
       - name: Start changedetection.io with the skins installed
         run: |
