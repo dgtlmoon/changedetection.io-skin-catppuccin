@@ -1,7 +1,7 @@
 # Catppuccin Mocha: the Catppuccin palette as a skin for changedetection.io. Mocha in dark mode, Latte in light.
 #
 # Written by whiskers from changedetection-io.tera, change it there: the three Catppuccin skins share what
-# each colour is for.
+# each colour is for. GitHub builds this file when the template changes on main.
 #
 # Each key is a CSS variable of changedetection.io without its leading "--"
 # (static/styles/scss/parts/_variables.scss). Every colour below is one of the palette, or a tint of two.
