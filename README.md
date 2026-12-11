@@ -59,6 +59,11 @@ switches between the two.
 
 ## 🙋 FAQ
 
+- Q: **_"How to switch themes?"_**\
+  A: Go to **Settings**, then the **UI Options** tab, and choose one in the **Skin** list (for example
+  **Catppuccin Mocha**), then **Save**. "Default" in the same list takes you back to the look
+  changedetection.io comes with.
+
 - Q: **_"Why three skins for four flavors?"_**\
   A: A changedetection.io skin holds a light and a dark mode. So there is one skin for each dark flavor,
   and Latte is the light mode of all three. The dark flavors share their pastels, what you choose is the
