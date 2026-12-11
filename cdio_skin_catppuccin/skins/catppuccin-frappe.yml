@@ -1,0 +1,369 @@
+# Catppuccin Frappé: the Catppuccin palette as a skin for changedetection.io. Frappé in dark mode, Latte in light.
+#
+# Written by tools/build_skins.py, change it there: the three Catppuccin skins share what each colour is for.
+#
+# Each key is a CSS variable of changedetection.io without its leading "--"
+# (static/styles/scss/parts/_variables.scss). Every colour below is one of the palette, or a tint of two:
+#              latte     frappe
+#   rosewater  #dc8a78   #f2d5cf
+#   flamingo   #dd7878   #eebebe
+#   pink       #ea76cb   #f4b8e4
+#   mauve      #8839ef   #ca9ee6
+#   red        #d20f39   #e78284
+#   maroon     #e64553   #ea999c
+#   peach      #fe640b   #ef9f76
+#   yellow     #df8e1d   #e5c890
+#   green      #40a02b   #a6d189
+#   teal       #179299   #81c8be
+#   sky        #04a5e5   #99d1db
+#   sapphire   #209fb5   #85c1dc
+#   blue       #1e66f5   #8caaee
+#   lavender   #7287fd   #babbf1
+#   text       #4c4f69   #c6d0f5
+#   subtext1   #5c5f77   #b5bfe2
+#   subtext0   #6c6f85   #a5adce
+#   overlay2   #7c7f93   #949cbb
+#   overlay1   #8c8fa1   #838ba7
+#   overlay0   #9ca0b0   #737994
+#   surface2   #acb0be   #626880
+#   surface1   #bcc0cc   #51576d
+#   surface0   #ccd0da   #414559
+#   base       #eff1f5   #303446
+#   mantle     #e6e9ef   #292c3c
+#   crust      #dce0e8   #232634
+id: catppuccin-frappe
+name: "Catppuccin Frappé"
+description: "Soothing pastels from the Catppuccin palette. Frappé in dark mode, Latte in light mode."
+# A few words, shown under the skin's picture where a skin is chosen, and the picture (catppuccin-frappe/screenshot.png)
+short_description: "The lightest dark Catppuccin, muted and calm"
+screenshot: screenshot.png
+author: "Leigh Morresi and the changedetection.io contributors, colours by Catppuccin"
+homepage: https://changedetection.io
+skin_format: 1
+
+# Both light and dark mode
+tokens:
+  # Boxes on the page have a plain line around them
+  border-style-on-page: solid
+
+# Light mode only: Latte
+light:
+  # The greys, darkest first: whatever still reaches for one of them stays in the flavour
+  color-grey-50: "#4c4f69"
+  color-grey-100: "#4c4f69"
+  color-grey-200: "#5c5f77"
+  color-grey-300: "#6c6f85"
+  color-grey-325: "#7c7f93"
+  color-grey-350: "#7c7f93"
+  color-grey-400: "#8c8fa1"
+  color-grey-500: "#9ca0b0"
+  color-grey-600: "#acb0be"
+  color-grey-700: "#bcc0cc"
+  color-grey-750: "#ccd0da"
+  color-grey-800: "#dce0e8"
+  color-grey-850: "#e6e9ef"
+  color-grey-900: "#eff1f5"
+
+  # The page: crust, flat, no gradient. Boxes on it are panels with a plain line
+  color-background-page: "#dce0e8"
+  color-background-gradient-first: "#dce0e8"
+  color-background-gradient-second: "#dce0e8"
+  color-background-gradient-third: "#dce0e8"
+  color-text-on-page: "#4c4f69"
+  color-border-on-page: "#ccd0da"
+  color-background-on-page: "#eff1f5"
+
+  # Panels and text
+  color-background: "#eff1f5"
+  color-border-panel: "#ccd0da"
+  color-text: "#4c4f69"
+  color-link: "#1e66f5"
+  color-menu-accent: "#8839ef"
+  color-accent-input: "#8839ef"
+  color-api-key: "#8839ef"
+  color-background-code: "#e6e9ef"
+  color-ai-incoming: "#179299"
+  color-ai-incoming-soft: rgba(23, 146, 153, 0.12)
+
+  # Errors and warnings
+  color-dark-red: "#d20f39"
+  color-light-red: "#d20f39"
+  color-error: "#d20f39"
+  color-error-input: "#ebcfd9"
+  color-warning: "#d20f39"
+  color-link-new-version: "#e64553"
+  color-text-notification-setup-error: "#d20f39"
+
+  # Tables and the watch list
+  color-table-background: "#eff1f5"
+  color-table-stripe: "#eaecf1"
+  color-background-table-thead: "#e6e9ef"
+  color-text-table-thead: "#5c5f77"
+  color-border-table-cell: "#ccd0da"
+  color-border-watch-table-cell: "#ccd0da"
+  color-table-line: "#ccd0da"
+  color-watch-table-row-text: "#4c4f69"
+  color-watch-table-icon: "#7c7f93"
+  color-watch-table-pinned: "#df8e1d"
+  color-watch-table-quiet-text: "#6c6f85"
+  color-watch-table-url: "#6c6f85"
+  color-watch-table-error: "#d20f39"
+  watchlist-row-selected: "#dcd0f4"
+  watchlist-row-hover: "#dee0e8"
+  color-last-checked: "#6c6f85"
+  color-text-watch-tag-list: "#6c6f85"
+
+  # The Status column, one colour per state. Mauve for what changed, as the unread dot
+  color-watch-state-same: "#5c5f77"
+  color-watch-state-changed: "#8839ef"
+  color-watch-state-error: "#d20f39"
+  color-watch-state-paused: "#6c6f85"
+  color-watch-state-queued: "#1e66f5"
+  color-watch-state-checking: "#40a02b"
+  color-status-live: "#40a02b"
+
+  # Tabs, on the page; sub-tabs, inside a panel
+  color-text-tab: "#5c5f77"
+  color-background-tab: "#ccd0da"
+  color-background-tab-hover: "#bcc0cc"
+  color-text-tab-active: "#4c4f69"
+  color-text-subtab: "#5c5f77"
+  color-background-subtabs: "#e6e9ef"
+  color-background-subtab-hover: "#ccd0da"
+
+  # Buttons: a colour of the flavour with the base colour for its words
+  color-text-button: "#eff1f5"
+  color-text-button-error: "#eff1f5"
+  color-text-button-warning: "#eff1f5"
+  color-background-button-primary: "#8839ef"
+  color-background-button-secondary: "#1e66f5"
+  color-background-button-bulk: "#6c6f85"
+  color-background-button-cancel: "#bcc0cc"
+  color-text-button-cancel: "#4c4f69"
+  color-background-button-green: "#40a02b"
+  color-background-button-success: "#40a02b"
+  color-background-button-red: "#d20f39"
+  color-background-button-error: "#d20f39"
+  color-background-button-warning: "#d20f39"
+  color-background-button-tag: "#7c7f93"
+  color-background-button-tag-active: "#8839ef"
+  color-background-snapshot-age: "#ccd0da"
+  color-error-background-snapshot-age: "#d20f39"
+  color-error-text-snapshot-age: "#eff1f5"
+
+  # Messages
+  color-background-toast: "#e6e9ef"
+  color-toast-success: "#40a02b"
+  color-toast-error: "#d20f39"
+  color-toast-warning: "#df8e1d"
+  color-toast-info: "#1e66f5"
+  color-text-messages: "#4c4f69"
+  color-background-messages-message: "#cce1cd"
+  color-background-messages-error: "#e9c4cf"
+  color-background-messages-notice: "#ecddca"
+  color-border-notification: "#bcc0cc"
+
+  # Price and stock history
+  color-stock-in: "#40a02b"
+  color-stock-out: "#d20f39"
+  color-price-graph-band: rgba(140, 143, 161, 0.15)
+  color-background-restock-inline-first: "#e6e9ef"
+  color-background-restock-inline-second: "#e6e9ef"
+  color-border-restock-inline: "#bcc0cc"
+  color-text-restock-inline: "#4c4f69"
+
+  # Forms
+  color-border-input: "#acb0be"
+  color-shadow-input: rgba(172, 176, 190, 0.35)
+  color-background-input: "#e6e9ef"
+  color-text-input-description: "#5c5f77"
+  color-text-input-placeholder: "#7c7f93"
+  color-text-legend: "#4c4f69"
+  color-background-new-watch-form: "#e6e9ef"
+  color-background-new-watch-input: "#eff1f5"
+  color-background-new-watch-input-transparent: rgba(239, 241, 245, 0.6)
+  color-background-checkbox-operations: rgba(230, 233, 239, 0.94)
+
+  # Text highlighted in a snapshot: what triggers, what is ignored, what blocks
+  highlight-trigger-text-bg-color: "#91b2f5"
+  highlight-ignored-text-bg-color: "#bcc0cc"
+  highlight-blocked-text-bg-color: "#e28ba0"
+
+  # Menus, the sidebar and the footer
+  color-text-menu-heading: "#4c4f69"
+  color-text-menu-link: "#5c5f77"
+  color-background-menu-link-hover: "#ccd0da"
+  color-text-menu-link-hover: "#4c4f69"
+  color-shadow-jump: "#bcc0cc"
+  color-icon-github: "#4c4f69"
+  color-text-footer: "#5c5f77"
+  color-sidebar-bg: "#e6e9ef"
+  color-background-rail: "#e6e9ef"
+  color-border-rail: "#ccd0da"
+  color-sidebar-text: "#4c4f69"
+  color-sidebar-shadow: 10px 0 30px rgba(76, 79, 105, 0.14)
+  color-sidebar-item-hover-bg: "#ccd0da"
+  color-sidebar-item-active-bg: "#d3c6ef"
+  color-background-drawer: "#e6e9ef"
+  color-background-drawer-badge: "#ccd0da"
+
+# Dark mode only: Frappé
+dark:
+  # The greys, darkest first: whatever still reaches for one of them stays in the flavour
+  color-grey-50: "#232634"
+  color-grey-100: "#292c3c"
+  color-grey-200: "#303446"
+  color-grey-300: "#414559"
+  color-grey-325: "#414559"
+  color-grey-350: "#51576d"
+  color-grey-400: "#626880"
+  color-grey-500: "#737994"
+  color-grey-600: "#838ba7"
+  color-grey-700: "#949cbb"
+  color-grey-750: "#a5adce"
+  color-grey-800: "#b5bfe2"
+  color-grey-850: "#c6d0f5"
+  color-grey-900: "#c6d0f5"
+
+  # The page: crust, flat, no gradient. Boxes on it are panels with a plain line
+  color-background-page: "#232634"
+  color-background-gradient-first: "#232634"
+  color-background-gradient-second: "#232634"
+  color-background-gradient-third: "#232634"
+  color-text-on-page: "#c6d0f5"
+  color-border-on-page: "#414559"
+  color-background-on-page: "#303446"
+
+  # Panels and text
+  color-background: "#303446"
+  color-border-panel: "#414559"
+  color-text: "#c6d0f5"
+  color-link: "#8caaee"
+  color-menu-accent: "#ca9ee6"
+  color-accent-input: "#ca9ee6"
+  color-api-key: "#ca9ee6"
+  color-background-code: "#292c3c"
+  color-ai-incoming: "#81c8be"
+  color-ai-incoming-soft: rgba(129, 200, 190, 0.12)
+
+  # Errors and warnings
+  color-dark-red: "#e78284"
+  color-light-red: "#e78284"
+  color-error: "#e78284"
+  color-error-input: "#4b404f"
+  color-warning: "#e78284"
+  color-link-new-version: "#ea999c"
+  color-text-notification-setup-error: "#e78284"
+
+  # Tables and the watch list
+  color-table-background: "#303446"
+  color-table-stripe: "#2c2f40"
+  color-background-table-thead: "#292c3c"
+  color-text-table-thead: "#b5bfe2"
+  color-border-table-cell: "#414559"
+  color-border-watch-table-cell: "#414559"
+  color-table-line: "#414559"
+  color-watch-table-row-text: "#c6d0f5"
+  color-watch-table-icon: "#949cbb"
+  color-watch-table-pinned: "#e5c890"
+  color-watch-table-quiet-text: "#a5adce"
+  color-watch-table-url: "#a5adce"
+  color-watch-table-error: "#e78284"
+  watchlist-row-selected: "#4c4763"
+  watchlist-row-hover: "#383c50"
+  color-last-checked: "#a5adce"
+  color-text-watch-tag-list: "#a5adce"
+
+  # The Status column, one colour per state. Mauve for what changed, as the unread dot
+  color-watch-state-same: "#b5bfe2"
+  color-watch-state-changed: "#ca9ee6"
+  color-watch-state-error: "#e78284"
+  color-watch-state-paused: "#a5adce"
+  color-watch-state-queued: "#8caaee"
+  color-watch-state-checking: "#a6d189"
+  color-status-live: "#a6d189"
+
+  # Tabs, on the page; sub-tabs, inside a panel
+  color-text-tab: "#b5bfe2"
+  color-background-tab: "#414559"
+  color-background-tab-hover: "#51576d"
+  color-text-tab-active: "#c6d0f5"
+  color-text-subtab: "#b5bfe2"
+  color-background-subtabs: "#292c3c"
+  color-background-subtab-hover: "#414559"
+
+  # Buttons: a colour of the flavour with the base colour for its words
+  color-text-button: "#303446"
+  color-text-button-error: "#303446"
+  color-text-button-warning: "#303446"
+  color-background-button-primary: "#ca9ee6"
+  color-background-button-secondary: "#8caaee"
+  color-background-button-bulk: "#a5adce"
+  color-background-button-cancel: "#51576d"
+  color-text-button-cancel: "#c6d0f5"
+  color-background-button-green: "#a6d189"
+  color-background-button-success: "#a6d189"
+  color-background-button-red: "#e78284"
+  color-background-button-error: "#e78284"
+  color-background-button-warning: "#e78284"
+  color-background-button-tag: "#949cbb"
+  color-background-button-tag-active: "#ca9ee6"
+  color-background-snapshot-age: "#414559"
+  color-error-background-snapshot-age: "#e78284"
+  color-error-text-snapshot-age: "#303446"
+
+  # Messages
+  color-background-toast: "#292c3c"
+  color-toast-success: "#a6d189"
+  color-toast-error: "#e78284"
+  color-toast-warning: "#e5c890"
+  color-toast-info: "#8caaee"
+  color-text-messages: "#c6d0f5"
+  color-background-messages-message: "#485353"
+  color-background-messages-error: "#554452"
+  color-background-messages-notice: "#545255"
+  color-border-notification: "#51576d"
+
+  # Price and stock history
+  color-stock-in: "#a6d189"
+  color-stock-out: "#e78284"
+  color-price-graph-band: rgba(131, 139, 167, 0.15)
+  color-background-restock-inline-first: "#292c3c"
+  color-background-restock-inline-second: "#292c3c"
+  color-border-restock-inline: "#51576d"
+  color-text-restock-inline: "#c6d0f5"
+
+  # Forms
+  color-border-input: "#626880"
+  color-shadow-input: rgba(98, 104, 128, 0.35)
+  color-background-input: "#414559"
+  color-text-input-description: "#b5bfe2"
+  color-text-input-placeholder: "#949cbb"
+  color-text-legend: "#c6d0f5"
+  color-background-new-watch-form: "#292c3c"
+  color-background-new-watch-input: "#303446"
+  color-background-new-watch-input-transparent: rgba(48, 52, 70, 0.6)
+  color-background-checkbox-operations: rgba(41, 44, 60, 0.94)
+
+  # Text highlighted in a snapshot: what triggers, what is ignored, what blocks
+  highlight-trigger-text-bg-color: "#596992"
+  highlight-ignored-text-bg-color: "#51576d"
+  highlight-blocked-text-bg-color: "#825762"
+
+  # Menus, the sidebar and the footer
+  color-text-menu-heading: "#c6d0f5"
+  color-text-menu-link: "#b5bfe2"
+  color-background-menu-link-hover: "#414559"
+  color-text-menu-link-hover: "#c6d0f5"
+  color-shadow-jump: "#51576d"
+  color-icon-github: "#c6d0f5"
+  color-text-footer: "#b5bfe2"
+  color-sidebar-bg: "#292c3c"
+  color-background-rail: "#292c3c"
+  color-border-rail: "#414559"
+  color-sidebar-text: "#c6d0f5"
+  color-sidebar-shadow: 10px 0 30px rgba(0, 0, 0, 0.45)
+  color-sidebar-item-hover-bg: "#414559"
+  color-sidebar-item-active-bg: "#49435e"
+  color-background-drawer: "#292c3c"
+  color-background-drawer-badge: "#414559"

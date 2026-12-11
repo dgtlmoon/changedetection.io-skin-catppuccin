@@ -1,0 +1,82 @@
+name: Test the skins with changedetection.io
+
+# Against changedetection.io's own images: :dev (built from every commit on its master branch) and :latest
+# (the newest release). The skins have to pass that version's own checks, and be served by it.
+#
+# Nothing tells this repository when changedetection.io makes a release, and Dependabot only follows what a
+# project depends on. So it asks every day instead: a new release is tested within a day of the image being
+# published, a change on master the same.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Every day: a variable the skins set may have been renamed or removed in changedetection.io since
+    - cron: '43 5 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  test-skin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      # One failing does not hide the result of the other
+      fail-fast: false
+      matrix:
+        tag: [dev, latest]
+    name: test-skin (changedetection.io:${{ matrix.tag }})
+    env:
+      CDIO_IMAGE: dgtlmoon/changedetection.io:${{ matrix.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The skin files are what tools/build_skins.py writes
+        run: |
+          python3 tools/build_skins.py
+          git diff --exit-code -- cdio_skin_catppuccin/skins/
+
+      - name: Start changedetection.io with the skins installed
+        run: |
+          docker pull "$CDIO_IMAGE"
+          # Which build this was, for when a run that passed yesterday fails today
+          docker image inspect "$CDIO_IMAGE" --format 'Image {{index .RepoDigests 0}}, created {{.Created}}'
+          # EXTRA_PACKAGES is how a package is added to the official image: pip installs it at startup.
+          # A copy is mounted, pip builds in the directory it is given.
+          cp -r "$GITHUB_WORKSPACE" /tmp/skin
+          docker run -d --name cdio -p 5000:5000 -v /tmp/skin:/skin -e EXTRA_PACKAGES=/skin "$CDIO_IMAGE"
+          for i in $(seq 1 60); do
+            if curl -sf -o /dev/null http://127.0.0.1:5000/; then echo "up after ${i}s"; exit 0; fi
+            sleep 1
+          done
+          echo "changedetection.io did not start"
+          docker logs cdio
+          exit 1
+
+      - name: The skins pass changedetection.io's own checks
+        run: docker exec -e PYTHONPATH=/app:/usr/local cdio python /skin/tests/test_skin.py
+
+      - name: The stylesheets and the pictures are served
+        run: |
+          set -e
+          for skin in catppuccin-mocha catppuccin-macchiato catppuccin-frappe; do
+            curl -sf "http://127.0.0.1:5000/skin/$skin/skin.css" -o skin.css
+            grep -q "html\[data-skin=\"$skin\"\]" skin.css
+            grep -q -- '--color-background-page:' skin.css
+            type=$(curl -sf -o /dev/null -w '%{content_type}' "http://127.0.0.1:5000/static/skinasset/$skin/screenshot.png")
+            echo "$skin screenshot: $type"
+            test "$type" = "image/png"
+          done
+
+      - name: The skins are offered in Settings
+        run: |
+          curl -sf http://127.0.0.1:5000/settings -o settings.html
+          for skin in catppuccin-mocha catppuccin-macchiato catppuccin-frappe; do
+            grep -q "value=\"$skin\"" settings.html
+          done
+
+      - name: changedetection.io's log
+        if: always()
+        run: docker logs cdio 2>&1 | tail -n 80

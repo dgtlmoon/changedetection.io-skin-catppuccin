@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]  # 77+ for the SPDX license string
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "changedetection.io-skin-catppuccin"
+version = "0.1.0"
+description = "Catppuccin skins for changedetection.io: Mocha, Macchiato and Frappé in dark mode, Latte in light"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Leigh Morresi and the changedetection.io contributors" }]
+requires-python = ">=3.11"
+keywords = ["changedetection.io", "skin", "theme", "catppuccin"]
+classifiers = [
+    "Environment :: Web Environment",
+    "Programming Language :: Python :: 3",
+]
+# 0.71.2 is the first changedetection.io that has every variable these skins set.
+dependencies = ["changedetection.io>=0.71.2"]
+
+[project.urls]
+Homepage = "https://changedetection.io"
+
+# This is what makes changedetection.io load the package at startup
+[project.entry-points.changedetectionio]
+cdio_skin_catppuccin = "cdio_skin_catppuccin"
+
+[tool.setuptools]
+packages = ["cdio_skin_catppuccin"]
+
+[tool.setuptools.package-data]
+cdio_skin_catppuccin = ["skins/*.yml", "skins/*/*.png"]
