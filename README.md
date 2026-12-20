@@ -34,6 +34,9 @@
 <img src="https://raw.githubusercontent.com/dgtlmoon/changedetection.io-skin-catppuccin/main/assets/mocha.webp"/>
 </details>
 
+See other [skins/themes for changedetection.io here https://changedetection.io/themes](https://changedetection.io/themes)
+
+
 ## Usage
 
 [changedetection.io](https://changedetection.io) 0.71.2 or newer is needed.
